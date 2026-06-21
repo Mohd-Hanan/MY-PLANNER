@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "My Monthly Planner"
+version = "1.0.0"
+id = "artifacts/my-monthly-planner"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 26047
+
+[services.development]
+run = "pnpm --filter @workspace/my-monthly-planner run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/my-monthly-planner", "run", "build" ]
+publicDir = "artifacts/my-monthly-planner/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "26047"
+BASE_PATH = "/"

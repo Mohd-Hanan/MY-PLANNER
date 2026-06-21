@@ -1,0 +1,417 @@
+Build a modern, production-ready web application called **My Monthly Planner**.
+
+## Overview
+
+Create a secure personal productivity platform that combines:
+
+* Monthly Planner
+* Daily Planner
+* To-Do Lists
+* Task Priorities
+* Scheduling & Calendar
+* Daily Reports
+* Monthly Reports
+* User Authentication
+* Dashboard Analytics
+
+The UI should look modern, premium, responsive, and mobile-friendly.
+
+---
+
+# Technology Stack
+
+Frontend:
+
+* React
+* TypeScript
+* Tailwind CSS
+* Modern component library
+
+Backend:
+
+* Node.js
+* Express
+
+Database:
+
+* PostgreSQL
+
+Authentication:
+
+* JWT Authentication
+* Secure HttpOnly Cookies
+
+Deployment Ready:
+
+* Environment variables
+* Production security configuration
+
+---
+
+# Authentication System
+
+Users must be able to:
+
+### Registration
+
+* Username
+* Email
+* Password
+* Confirm Password
+
+### Login
+
+* Username or Email
+* Password
+
+### Security Requirements
+
+Implement enterprise-level security:
+
+* Passwords must NEVER be stored in plain text.
+* Use bcrypt password hashing.
+* JWT authentication.
+* HttpOnly cookies.
+* Secure cookies.
+* CSRF protection.
+* Rate limiting on login.
+* Protection against brute-force attacks.
+* Input validation.
+* SQL injection protection.
+* XSS protection.
+* Helmet security middleware.
+* Session expiration.
+* Secure logout.
+
+### Remember Login
+
+After successful login:
+
+* User remains logged in automatically.
+* Authentication persists across browser refreshes.
+* User only needs to login again after logout or token expiration.
+
+---
+
+# Dashboard
+
+After login, show a dashboard containing:
+
+### Summary Cards
+
+* Tasks Due Today
+* High Priority Tasks
+* Completed Tasks
+* Monthly Completion %
+* Upcoming Schedule Events
+
+### Charts
+
+* Productivity Trend
+* Tasks Completed Per Day
+* Monthly Progress
+
+---
+
+# Monthly Planner
+
+Create a monthly planner view.
+
+Features:
+
+* Calendar grid
+* Add tasks to specific dates
+* Edit tasks
+* Delete tasks
+* Drag and drop tasks
+* Color-coded tasks
+* Filter tasks
+
+Task Fields:
+
+* Title
+* Description
+* Date
+* Priority
+* Category
+* Status
+
+Priority levels:
+
+* High
+* Medium
+* Low
+
+Status:
+
+* Pending
+* In Progress
+* Completed
+
+---
+
+# Daily Planner
+
+Create a daily planning section.
+
+Features:
+
+* Hourly schedule
+* Daily task list
+* Daily goals
+* Notes section
+
+User can:
+
+* Add schedule entries
+* Edit schedule entries
+* Delete schedule entries
+* Mark completed
+
+---
+
+# To-Do Management
+
+Users can create unlimited tasks.
+
+Each task contains:
+
+* Title
+* Description
+* Due Date
+* Priority
+* Category
+* Tags
+* Status
+
+Actions:
+
+* Create
+* Edit
+* Delete
+* Complete
+* Archive
+
+---
+
+# Priority Management
+
+Tasks should automatically appear in:
+
+### High Priority
+
+### Medium Priority
+
+### Low Priority
+
+Provide filters:
+
+* By priority
+* By category
+* By date
+* By completion status
+
+---
+
+# Categories
+
+Allow custom categories such as:
+
+* Work
+* Study
+* Health
+* Personal
+* Finance
+
+Users can create their own categories.
+
+---
+
+# Daily Report System
+
+Automatically generate daily reports.
+
+Include:
+
+* Tasks Completed
+* Tasks Pending
+* Productivity Score
+* Completion Percentage
+* Total Working Time
+
+Provide:
+
+* Export as PDF
+* Print Report
+
+---
+
+# Monthly Report System
+
+Generate monthly reports showing:
+
+* Total Tasks Created
+* Total Tasks Completed
+* Completion Rate
+* Most Productive Day
+* Priority Breakdown
+* Category Breakdown
+* Monthly Productivity Score
+
+Provide:
+
+* Charts
+* PDF Export
+* CSV Export
+
+---
+
+# Notifications
+
+Add reminder system:
+
+* Upcoming task reminders
+* Due today reminders
+* Overdue reminders
+
+Allow users to enable or disable notifications.
+
+---
+
+# Search
+
+Global search across:
+
+* Tasks
+* Notes
+* Schedules
+* Categories
+
+---
+
+# Settings Page
+
+User can:
+
+* Change username
+* Change email
+* Change password
+* Enable dark mode
+* Enable notifications
+
+---
+
+# Security of Planner Data
+
+Each user's planner data must be completely isolated.
+
+Requirements:
+
+* Users can only access their own planner.
+* Database queries must always filter by authenticated user ID.
+* Authorization checks on every API route.
+* No user can view another user's tasks, reports, schedules, or personal information.
+
+---
+
+# Database Structure
+
+Tables:
+
+Users
+
+* id
+* username
+* email
+* password_hash
+* created_at
+
+Tasks
+
+* id
+* user_id
+* title
+* description
+* due_date
+* priority
+* status
+* category
+* created_at
+
+Schedules
+
+* id
+* user_id
+* title
+* start_time
+* end_time
+* notes
+
+Reports
+
+* id
+* user_id
+* report_type
+* generated_at
+
+Categories
+
+* id
+* user_id
+* name
+
+---
+
+# UI Design
+
+Use a premium SaaS-style design.
+
+Features:
+
+* Light Mode
+* Dark Mode
+* Responsive Mobile Layout
+* Sidebar Navigation
+* Top Navigation Bar
+* Beautiful Cards
+* Smooth Animations
+* Professional Dashboard
+
+Colors:
+
+* Blue
+* Purple
+* White
+* Dark Gray
+
+---
+
+# Additional Features
+
+* Auto-save changes
+* Offline draft support
+* Data backup capability
+* Export data to CSV
+* Import data from CSV
+* Keyboard shortcuts
+
+---
+
+# Final Requirement
+
+Generate:
+
+1. Complete frontend.
+2. Complete backend.
+3. PostgreSQL schema.
+4. API routes.
+5. Authentication middleware.
+6. Security middleware.
+7. Dashboard analytics.
+8. Report generation system.
+9. Responsive UI.
+10. Setup instructions.
+11. Environment variables example.
+12. Seed data for testing.
+
+The application should be production-ready, secure, scalable, and suitable for real users.

@@ -358,6 +358,11 @@ export async function customFetch<T = unknown>(
     }
   }
 
+  const localStorageToken = typeof window !== 'undefined' ? localStorage.getItem('auth_token') : null;
+  if (localStorageToken && !headers.has("authorization")) {
+    headers.set("authorization", `Bearer ${localStorageToken}`);
+  }
+
   const requestInfo = { method, url: resolveUrl(input) };
 
   const response = await fetch(input, { ...init, method, headers });

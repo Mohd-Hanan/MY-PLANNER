@@ -1,0 +1,220 @@
+You built most of the UI successfully, but after reviewing the source code I found several incomplete implementations that must be fixed.
+
+CRITICAL ISSUES
+
+1. DAILY SCHEDULE IS NOT IMPLEMENTED
+
+The backend schedules API already exists.
+
+Routes already available:
+
+* GET /schedules
+* POST /schedules
+* PATCH /schedules/:id
+* DELETE /schedules/:id
+
+Problem:
+In planner-daily.tsx the UI only displays "+ Add schedule" placeholders.
+
+Required Fix:
+
+* Make every hourly slot clickable.
+
+* Open a modal when user clicks an empty slot.
+
+* Modal fields:
+
+  * Title
+  * Start Time
+  * End Time
+  * Notes
+  * Color
+
+* Submit should call POST /schedules.
+
+* Existing schedule cards should support:
+
+  * Edit
+  * Delete
+  * Mark Complete
+
+* Refresh schedule list immediately after create/update/delete.
+
+* Persist data to PostgreSQL.
+
+---
+
+2. DAILY FOCUS SAVE NOT WORKING
+
+Backend routes already exist:
+
+* GET /daily/goals
+* PUT /daily/goals
+
+Database table exists:
+
+* daily_goals
+
+Investigate why planner-daily.tsx does not persist data.
+
+Required Fix:
+
+* Verify mutation hook is working.
+* Verify request payload reaches backend.
+* Verify database write occurs.
+* Verify query invalidation refreshes UI.
+* Verify saved data survives refresh.
+* Verify saved data survives logout/login.
+
+Add toast notifications:
+
+* Focus saved successfully
+* Save failed
+
+---
+
+3. TASK CREATION FORM IS MISSING IMPORTANT FIELDS
+
+Current task form only contains:
+
+* Title
+* Description
+* Priority
+
+Add:
+
+* Due Date (required)
+* Category
+* Status
+* Tags
+
+Default status:
+Pending
+
+---
+
+4. DAILY REPORT SHOWING ZERO
+
+Current report only works if tasks have due dates and statuses.
+
+Required Fix:
+
+* Ensure task creation stores dueDate.
+* Ensure task completion updates status = completed.
+* Daily report should update automatically.
+
+Metrics:
+
+* Tasks Completed
+* Tasks Pending
+* Tasks In Progress
+* Completion Percentage
+* Productivity Score
+
+---
+
+5. MONTHLY REPORT SHOWING ZERO
+
+Required Fix:
+
+* Ensure monthly report reads tasks created during selected month.
+* Ensure completion statistics update correctly.
+
+Add:
+
+* Category Breakdown Chart
+* Priority Breakdown Chart
+* Monthly Trend Chart
+
+---
+
+6. DASHBOARD ANALYTICS
+
+Add working dashboard cards:
+
+* Tasks Due Today
+* Completed Today
+* High Priority Tasks
+* Upcoming Events
+* Monthly Completion Rate
+
+Add charts:
+
+* Weekly Productivity
+* Monthly Productivity
+* Task Completion Trend
+
+---
+
+7. SEARCH PAGE
+
+Implement actual search functionality.
+
+Search across:
+
+* Tasks
+* Categories
+* Schedules
+* Daily Notes
+
+Real-time filtering.
+
+---
+
+8. SETTINGS PAGE
+
+Implement:
+
+* Change Username
+* Change Email
+* Change Password
+* Dark Mode
+* Notification Settings
+
+Persist settings in database.
+
+---
+
+9. DATABASE VALIDATION
+
+Verify these tables are fully migrated:
+
+users
+tasks
+categories
+schedules
+daily_goals
+
+If any migration is missing, create and run it automatically.
+
+---
+
+10. QUALITY IMPROVEMENTS
+
+Add:
+
+* Toast notifications
+* Loading states
+* Empty states
+* Error states
+* Better form validation
+* Mobile responsiveness
+
+---
+
+11. TESTING
+
+After implementation verify:
+
+✓ Create task
+✓ Assign due date
+✓ Assign category
+✓ Mark completed
+✓ Create schedule
+✓ Save daily focus
+✓ Refresh page
+✓ Logout
+✓ Login again
+✓ All data remains
+
+Application should be fully functional with real PostgreSQL persistence and no placeholder UI.
